@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Intelligence Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏢 Business Intelligence Summarizer</h1>
+                <p class="subtitle">AI-Powered Review Analysis & Business Insights</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="analyze">Analyze Business</button>
+                <button class="tab-btn" data-tab="search">Top Businesses</button>
+                <button class="tab-btn" data-tab="knowledge">Knowledge Base</button>
+            </div>
+
+            <!-- Tab 1: Analyze Business -->
+            <div id="analyze" class="tab-content active">
+                <div class="form-section">
+                    <h2>Search & Analyze a Business</h2>
+                    <form id="analyzeForm" class="form">
+                        <div class="form-group">
+                            <label for="businessName">Business Name *</label>
+                            <input 
+                                type="text" 
+                                id="businessName" 
+                                placeholder="e.g., McDonald's, Starbucks"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location (City/Area) *</label>
+                            <input 
+                                type="text" 
+                                id="location" 
+                                placeholder="e.g., Chicago, New York"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aspect">Specific Aspect (Optional)</label>
+                            <input 
+                                type="text" 
+                                id="aspect" 
+                                placeholder="e.g., parking, wait times, staff"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Analyze Business</button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div id="analyzeResults" class="results-section hidden">
+                    <div id="loadingSpinner" class="spinner hidden"></div>
+                    <div id="reportContent"></div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Search Top Businesses -->
+            <div id="search" class="tab-content">
+                <div class="form-section">
+                    <h2>Find Top Businesses</h2>
+                    <form id="searchForm" class="form">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <input 
+                                type="text" 
+                                id="category" 
+                                placeholder="e.g., restaurants, coffee shops"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input 
+                                type="text" 
+                                id="city" 
+                                placeholder="e.g., Los Angeles, Boston"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+
+                <!-- Top Businesses Results -->
+                <div id="searchResults" class="results-section hidden">
+                    <h3>Top Businesses</h3>
+                    <div id="businessesList" class="businesses-grid"></div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Knowledge Base -->
+            <div id="knowledge" class="tab-content">
+                <div class="form-section">
+                    <h2>Manage Knowledge Base</h2>
+                    
+                    <!-- KB Status -->
+                    <div class="kb-status">
+                        <button class="btn btn-secondary" id="kbStatusBtn">Check Status</button>
+                        <div id="kbStatusResult" class="status-result hidden"></div>
+                    </div>
+
+                    <!-- Upload Documents -->
+                    <div class="kb-section">
+                        <h3>Upload Documents</h3>
+                        <form id="uploadForm" class="form">
+                            <div class="form-group">
+                                <label for="fileUpload">Select Files (.txt, .md, .csv)</label>
+                                <input 
+                                    type="file" 
+                                    id="fileUpload" 
+                                    multiple
+                                    accept=".txt,.md,.csv"
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Upload</button>
+                        </form>
+                    </div>
+
+                    <!-- Build Index -->
+                    <div class="kb-section">
+                        <h3>Build Index</h3>
+                        <button class="btn btn-secondary" id="buildIndexBtn">Index Data Files</button>
+                    </div>
+
+                    <!-- Search Knowledge Base -->
+                    <div class="kb-section">
+                        <h3>Search Knowledge Base</h3>
+                        <form id="kbSearchForm" class="form">
+                            <div class="form-group">
+                                <label for="kbQuery">Search Query</label>
+                                <input 
+                                    type="text" 
+                                    id="kbQuery" 
+                                    placeholder="Search for business insights..."
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                    </div>
+
+                    <!-- KB Results -->
+                    <div id="kbResults" class="results-section hidden">
+                        <h3>Search Results</h3>
+                        <div id="kbResultsList"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Business Intelligence Summarizer | Powered by FastAPI & AI Agents</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
